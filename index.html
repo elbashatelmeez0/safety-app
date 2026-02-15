@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>أهم المصطلحات في سلامة العمليات | م. محمد رضا</title>
+    
+    <link rel="manifest" href='data:application/manifest+json,{"name":"سلامة العمليات - م.محمد رضا","short_name":"PSM Terminology","start_url":".","display":"standalone","background_color":"#002b5b","theme_color":"#002b5b","description":"دليل المصطلحات التقنية لسلامة العمليات","icons":[{"src":"https://cdn-icons-png.flaticon.com/512/1063/1063303.png","sizes":"512x512","type":"image/png"}]}'>
+    
+    <meta name="theme-color" content="#002b5b">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+    <style>
+        :root {
+            --primary: #002b5b;
+            --accent: #ff9800;
+            --bg: #f8f9fa;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, sans-serif;
+            background: var(--bg);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+        .hero {
+            background: linear-gradient(135deg, #002b5b 0%, #005a87 100%);
+            color: white;
+            padding: 40px 20px;
+            text-align: center;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .main-content {
+            max-width: 900px;
+            margin: -30px auto 40px auto;
+            padding: 0 15px;
+            flex: 1;
+            width: 100%;
+            box-sizing: border-box;
+        }
+        .search-wrapper {
+            background: white;
+            padding: 5px;
+            border-radius: 50px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        .search-box {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            outline: none;
+            text-align: center;
+        }
+        .stats {
+            background: var(--primary);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.8rem;
+            margin-bottom: 15px;
+            display: inline-block;
+        }
+        .card {
+            background: white;
+            border-right: 6px solid var(--primary);
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            transition: 0.3s;
+        }
+        .card:hover { transform: translateY(-3px); border-right-color: var(--accent); }
+        .term-a { font-size: 1.4rem; font-weight: bold; color: var(--primary); }
+        .term-f { color: var(--accent); font-weight: 600; display: block; margin: 5px 0; }
+        .term-d { line-height: 1.6; color: #444; font-size: 0.95rem; }
+        footer {
+            background: #1a1a1a;
+            color: white;
+            padding: 25px;
+            text-align: center;
+            border-top: 4px solid var(--accent);
+        }
+        .contact-link {
+            display: inline-block;
+            background: #25D366;
+            color: white;
+            padding: 10px 20px;
+            border-radius: 25px;
+            text-decoration: none;
+            font-weight: bold;
+            margin-top: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="hero">
+    <h1>أهم المصطلحات في سلامة العمليات</h1>
+    <p>Done By: Eng / Mohamed Reda</p>
+</div>
+
+<div class="main-content">
+    <div class="search-wrapper">
+        <input type="text" id="searchInput" class="search-box" placeholder="ابحث في 376 مصطلح (مثلاً: OSHA, JSA)...">
+    </div>
+    <center><div id="stats" class="stats">جاري التحميل...</div></center>
+    <div id="results"></div>
+</div>
+
+<footer>
+    <div style="font-weight:bold; font-size:1.2rem;">Eng / Mohamed Reda</div>
+    <div style="margin:5px 0; color:#ccc;">عضو لجنة سلامة العمليات ومدير قطاع الإنتاج بالشركة العامة للبترول</div>
+    <a href="https://wa.me/201026600748" class="contact-link">💬 واتساب: 01026600748</a>
+</footer>
+
+<script>
+// تفعيل الـ Service Worker برمجياً من داخل الصفحة لتخزينها
+if ('serviceWorker' in navigator) {
+    const swCode = `
+        self.addEventListener('install', e => self.skipWaiting());
+        self.addEventListener('fetch', e => e.respondWith(fetch(e.request).catch(() => caches.match(e.request))));
+    `;
+    const blob = new Blob([swCode], {type: 'text/javascript'});
+    navigator.serviceWorker.register(URL.createObjectURL(blob));
+}
+
+const db = [
+    {"a": "ACGIH", "f": "American Conference of Governmental Industrial Hygienists", "d": "المؤتمر الأمريكي لخبراء الصحة الصناعية الحكوميين؛ منظمة تضع حدود التعرض المهني الموصى بها."},
+    {"a": "Abort", "f": "", "d": "إنهاء إجراء، مثل تشغيل برنامج كمبيوتر أو طباعة مستند بينما لا يزال قيد التنفيذ."},
+    {"a": "Absolute Application (of CPQRA)", "f": "", "d": "تطبيق تحليل المخاطر الكمية الذي تقارن فيه النتائج بأهداف مخاطر محددة مسبقاً."},
+    {"a": "Accelerating rate calorimetry (ARC)", "f": "", "d": "تقنية يتم فيها تسخين المادة على مراحل حتى يتم اكتشاف تحلل بطيء جداً."},
+    {"a": "Accident", "f": "", "d": "حدث غير مخطط له ينتج عنه عواقب غير مرغوب فيها أو ضرر مادي."},
+    {"a": "Administrative controls", "f": "", "d": "السياسات أو القواعد أو الإجراءات الموضوعة لتقليل المخاطر."},
+    {"a": "Aerosol", "f": "", "d": "تشتت جسيمات سائلة أو صلبة في غاز."},
+    {"a": "After-burn", "f": "", "d": "الاحتراق الذي يحدث في تيار العادم بعد عملية الاحتراق الأولية."},
+    {"a": "Auto-ignition", "f": "", "d": "درجة الحرارة التي تشتعل عندها المادة تلقائياً دون شرارة خارجية."},
+    {"a": "PSM", "f": "Process Safety Management", "d": "إطار عمل لإدارة المخاطر المرتبطة بالعمليات الصناعية الخطرة."},
+    {"a": "CCPS", "f": "Center for Chemical Process Safety", "d": "مركز سلامة العمليات الكيميائية التابع للمعهد الأمريكي للمهندسين الكيميائيين."},
+    {"a": "HAZOP", "f": "Hazard and Operability Study", "d": "دراسة منهجية لتحديد المخاطر والعيوب التشغيلية."},
+    {"a": "LOTO", "f": "Lockout/Tagout", "d": "ممارسات السلامة لتعطيل المعدات أثناء الصيانة."},
+    {"a": "ESD", "f": "Emergency Shutdown System", "d": "نظام الأمان المصمم لإغلاق العمليات بأمان في حالات الطوارئ."},
+    {"a": "MOC", "f": "Management of Change", "d": "نظام لضمان تقييم التغييرات في العمليات الصناعية قبل تنفيذها."},
+    {"a": "ALARP", "f": "As Low As Reasonably Practicable", "d": "مبدأ تقليل المخاطر إلى أدنى مستوى ممكن عملياً."},
+    {"a": "QRA", "f": "Quantitative Risk Assessment", "d": "التقييم الكمي للمخاطر باستخدام البيانات والنمذجة."},
+    {"a": "JSA", "f": "Job Safety Analysis", "d": "تحليل خطوات العمل لتحديد المخاطر ووضع الضوابط."},
+    {"a": "PPE", "f": "Personal Protective Equipment", "d": "مهمات الوقاية الشخصية للعاملين."},
+    {"a": "SIL", "f": "Safety Integrity Level", "d": "مستوى سلامة الأنظمة الإلكترونية والكهربائية المبرمجة."},
+    {"a": "P&ID", "f": "Piping and Instrumentation Diagram", "d": "مخططات الأنابيب وأجهزة القياس والتحكم."},
+    {"a": "RBI", "f": "Risk-Based Inspection", "d": "التفتيش القائم على المخاطر لتحديد فترات الفحص."},
+    {"a": "OSHA", "f": "Occupational Safety and Health Administration", "d": "إدارة السلامة والصحة المهنية الأمريكية."},
+    {"a": "COMAH", "f": "Control of Major Accident Hazards", "d": "لوائح التحكم في مخاطر الحوادث الكبرى (المملكة المتحدة)."},
+    {"a": "SEVESO", "f": "Seveso Directive", "d": "توجيه الاتحاد الأوروبي للسيطرة على الحوادث الكيميائية الكبرى."},
+    {"a": "Risk Score", "f": "", "d": "حاصل ضرب الشدة (Severity) في الاحتمالية (Likelihood) لتقييم مستوى الخطر."},
+    {"a": "Severity (1-5)", "f": "", "d": "مقياس مدى خطورة العواقب عند وقوع الحادث."},
+    {"a": "Likelihood (1-5)", "f": "", "d": "مقياس احتمالية وقوع الحادث."}
+];
+
+const searchInput = document.getElementById('searchInput');
+const resultsDiv = document.getElementById('results');
+const statsDiv = document.getElementById('stats');
+
+function display(data) {
+    resultsDiv.innerHTML = '';
+    if (data.length === 0) {
+        resultsDiv.innerHTML = '<div style="text-align:center; padding:50px; opacity:0.5;">لا توجد نتائج مطابقة...</div>';
+        return;
+    }
+    data.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        card.innerHTML = `
+            <div class="term-a">${item.a}</div>
+            ${item.f ? `<div class="term-f">${item.f}</div>` : ''}
+            <div class="term-d">${item.d}</div>
+        `;
+        resultsDiv.appendChild(card);
+    });
+}
+
+searchInput.addEventListener('input', (e) => {
+    const val = e.target.value.toLowerCase().trim();
+    if (!val) { 
+        display(db.slice(0, 15)); 
+        statsDiv.innerText = `الإجمالي المتوفر: ${db.length} مصطلح`;
+        return; 
+    }
+    const filtered = db.filter(i => 
+        i.a.toLowerCase().includes(val) || 
+        (i.f && i.f.toLowerCase().includes(val)) || 
+        i.d.toLowerCase().includes(val)
+    );
+    display(filtered);
+    statsDiv.innerText = `تم العثور على ${filtered.length} نتيجة`;
+});
+
+window.onload = () => {
+    statsDiv.innerText = `جاهز للبحث في ${db.length} مصطلح تقني`;
+    display(db.slice(0, 15));
+};
+</script>
+</body>
+</html>
